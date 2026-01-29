@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: saas_renewal_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: saas_renewal_db
+      MYSQL_USER: saas_user
+      MYSQL_PASSWORD: saas_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - saas_network
+
+  # Flask Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: saas_renewal_backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: saas_user
+      DB_PASSWORD: saas_password
+      DB_NAME: saas_renewal_db
+      JWT_SECRET_KEY: your_super_secret_jwt_key_here_change_in_production
+      FLASK_ENV: production
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mysql
+    volumes:
+      - ./backend:/app
+      - ./ml:/app/ml
+      - ./database:/app/database
+    networks:
+      - saas_network
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: saas_renewal_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - saas_network
+
+volumes:
+  mysql_data:
+
+networks:
+  saas_network:
+    driver: bridge

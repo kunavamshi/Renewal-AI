@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism base styles */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-heavy {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 136, 0.7);
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00ff88, #00aaff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 hover:scale-105;
+}
+
+.btn-secondary {
+  @apply glass-heavy text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/20 transition-all duration-300;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-danger to-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-danger/50 transition-all duration-300 hover:scale-105;
+}
+
+/* Input styles */
+.input-glass {
+  @apply glass-heavy text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder-gray-400 transition-all duration-300;
+}
+
+/* Select dropdown styles */
+select.input-glass {
+  @apply text-white;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+select.input-glass option {
+  @apply text-gray-900 bg-white;
+  background-color: white;
+  color: #1f2937;
+}
+
+/* Card styles */
+.card-glass {
+  @apply glass-heavy rounded-xl p-6 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300;
+}
+
+/* Risk badge styles */
+.risk-high {
+  @apply bg-red-500/20 text-red-400 border border-red-500/50 px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.risk-medium {
+  @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/50 px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.risk-low {
+  @apply bg-green-500/20 text-green-400 border border-green-500/50 px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-primary;
+}
+
+/* Canvas background */
+#canvas-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Main content spacing */
+.main-content {
+  padding-top: 4rem; /* 64px for navbar height */
+}
+
+/* Fix for dropdown visibility */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  color: #1f2937;
+  background-color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .glass-heavy {
+    backdrop-filter: blur(10px);
+  }
+}
